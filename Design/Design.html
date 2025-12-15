@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Powered Smart Navigation - Technical Documentation</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH2x9Wj+vAa3R6gU7Wq0WdK+p7s650m241f2+oR35W50L/8X9W85I900Q6g0Vp12+y8Q==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8f9fa; color: #343a40; }
+        .section-container { padding: 20px; margin-bottom: 20px; border-radius: 8px; background-color: #fff; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); }
+        h1, h2, h3 { color: #007bff; margin-bottom: 15px; }
+        .badge { margin-right: 5px; }
+        .code-block { background-color: #f0f0f0; padding: 10px; border-radius: 4px; overflow-x: auto; }
+        .code-block pre { margin: 0; }
+        .connection-line { position: relative; height: 2px; background: linear-gradient(to right, #007bff, #28a745); margin: 20px 0; }
+        .connection-line::after { content: '→'; position: absolute; right: -10px; top: -8px; color: #28a745; font-size: 16px; }
+        .architecture-node { position: relative; padding: 20px; border: 2px solid #007bff; border-radius: 8px; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); transition: all 0.3s ease; margin-bottom: 10px; }
+        .architecture-node::before { content: ''; position: absolute; top: -10px; right: -10px; width: 20px; height: 20px; background: #28a745; border-radius: 50%; }
+        .architecture-node:hover { background-color: #e9ecef; border-color: #0056b3; }
+        .section-link { color: #007bff; text-decoration: none; transition: color 0.2s; }
+        .section-link:hover { color: #0056b3; }
+        .progress-bar { background-color: #28a745; }
+        .flowchart-step { padding: 10px 20px; border: 1px solid #ccc; border-radius: 5px; margin: 10px; background-color: #fff; transition: all 0.3s ease; }
+        .flowchart-step:hover { background-color: #f0f0f0; }
+        .flowchart-connector { position: relative; width: 50px; height: 1px; background-color: #ccc; margin: 0 10px; }
+        .flowchart-connector::after { content: '↓'; position: absolute; top: -10px; left: 50%; transform: translateX(-50%); font-size: 12px; }
+        .table-responsive { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #dee2e6; padding: 8px; text-align: left; }
+        th { background-color: #f0f0f0; }
+        .expandable-section { margin-bottom: 15px; }
+        .expandable-section-header { background-color: #e9ecef; padding: 10px; border-radius: 4px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+        .expandable-section-content { padding: 10px; border-left: 2px solid #007bff; margin-left: 20px; display: none; }
+        .expandable-section-content.active { display: block; }
+        .rotating-arrow { animation: rotate 2s linear infinite; }
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="section-container project-overview">
+            <h1 class="text-center">AI Powered Smart Navigation for Heavy Vehicles</h1>
+            <p class="lead text-center">An AI-powered navigation application designed specifically for heavy vehicles, offering features like truck profile management, AI route planning, voice alerts, real-time hazard reporting, and trip summaries.</p>
+
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <span class="badge bg-primary">Flutter</span>
+                    <span class="badge bg-success">Node.js</span>
+                    <span class="badge bg-info">Firebase</span>
+                    <span class="badge bg-secondary">Docker</span>
+                    <span class="badge bg-warning">Heroku</span>
+                </div>
+            </div>
+
+            <div class="progress" style="height: 5px;">
+                <div class="progress-bar" role="progressbar" style="width: 20%" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+
+            <div class="d-flex justify-content-center mt-3">
+                <nav>
+                    <ul class="nav">
+                        <li class="nav-item"><a class="nav-link section-link" href="#project-overview">Project Overview</a></li>
+                        <li class="nav-item"><a class="nav-link section-link" href="#system-architecture">System Architecture</a></li>
+                        <li class="nav-item"><a class="nav-link section-link" href="#installation-setup">Installation & Setup</a></li>
+                        <li class="nav-item"><a class="nav-link section-link" href="#user-flow-workflow">User Flow & Workflow</a></li>
+                        <li class="nav-item"><a class="nav-link section-link" href="#data-model-database">Data Model & Database</a></li>
+                        <li class="nav-item"><a class="nav-link section-link" href="#component-architecture">Component Architecture</a></li>
+                        <li class="nav-item"><a class="nav-link section-link" href="#configuration-environment">Configuration & Environment</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+
+        <div class="section-container" id="system-architecture">
+            <h2>System Architecture Visualization</h2>
+            <p>This diagram illustrates the key components and their interactions within the system.</p>
+
+            <div class="d-flex flex-column align-items-center">
+                <div class="architecture-node">
+                    <div class="text-center">
+                        <b>Frontend (Flutter)</b>
+                        <p class="small">User Interface, Navigation, Input Handling</p>
+                    </div>
+                </div>
+
+                <div class="connection-line"></div>
+
+                <div class="architecture-node">
+                    <div class="text-center">
+                        <b>API Gateway (Node.js)</b>
+                        <p class="small">Handles API requests, Authentication, Authorization</p>
+                    </div>
+                </div>
+
+                <div class="connection-line"></div>
+
+                <div class="architecture-node">
+                    <div class="text-center">
+                        <b>Backend Services (Node.js)</b>
+                        <p class="small">Route Planning, Hazard Reporting, Profile Management</p>
+                    </div>
+                </div>
+                <div class="connection-line"></div>
+
+                <div class="architecture-node">
+                  <div class="text-center">
+                    <b>Firebase (Firestore)</b>
+                    <p class="small">Data Storage, User Authentication</p>
+                  </div>
+                </div>
+
+                <div class="connection-line"></div>
+
+                <div class="architecture-node">
+                    <div class="text-center">
+                        <b>External Services</b>
+                        <p class="small">Google Maps, OpenStreetMaps (Tile Providers)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-container" id="installation-setup">
+            <h2>Installation & Setup Guide</h2>
+            <p>Follow these steps to set up the development environment.</p>
+
+            <h3>Prerequisites</h3>
+            <ul>
+                <li><b>Flutter SDK:</b> <span class="text-success">Installed and configured.</span></li>
+                <li><b>Node.js:</b> <span class="text-success">Installed (version 16+).</span></li>
+                <li><b>Firebase CLI:</b> <span class="text-success">Installed and configured.</span></li>
+                <li><b>Docker (Optional):</b> <span class="text-muted">For containerization.</span></li>
+            </ul>
+
+            <h3>Step-by-step Instructions</h3>
+            <ol>
+                <li>
+                    <b>Clone the Repository:</b>
+                    <div class="code-block">
+                        <pre><code>git clone [repository_url]</code></pre>
+                    </div>
+                </li>
+                <li>
+                    <b>Install Flutter Dependencies (Frontend):</b>
+                    <div class="code-block">
+                        <pre><code>cd ai_powered_smart_navigation
+flutter pub get
+</code></pre>
+                    </div>
+                </li>
+                <li>
+                    <b>Install Node.js Dependencies (Backend):</b>
+                    <div class="code-block">
+                        <pre><code>cd backend
+npm install
+</code></pre>
+                    </div>
+                </li>
+                <li>
+                  <b>Firebase Setup</b>
+                  <div class="code-block">
+                    <pre><code>firebase login
+firebase init
+</code></pre>
+                  </div>
+                </li>
+                <li>
+                    <b>Run the Backend (Node.js):</b>
+                    <div class="code-block">
+                        <pre><code>npm start</code></pre>
+                    </div>
+                </li>
+                <li>
+                    <b>Run the Flutter Application (Frontend):</b>
+                    <div class="code-block">
+                        <pre><code>flutter run</code></pre>
+                    </div>
+                </li>
+            </ol>
+
+            <h3>Troubleshooting</h3>
+            <ul>
+                <li><b>Dependency Issues:</b> Ensure that you are using the compatible version of the Flutter SDK</li>
+                <li><b>API Endpoint Errors:</b> Check the API endpoints</li>
+                <li><b>Database Connection:</b> Verify that the Firebase configuration is set up correctly.</li>
+            </ul>
+        </div>
+
+        <div class="section-container" id="user-flow-workflow">
+            <h2>User Flow & Workflow Diagram</h2>
+            <p>This diagram depicts the user journey within the application.</p>
+
+            <div class="d-flex flex-column align-items-center">
+                <div class="flowchart-step">
+                    <b>Start: Open Application</b>
+                </div>
+                <div class="flowchart-connector"></div>
+                <div class="flowchart-step">
+                    <b>Home Screen</b>
+                    <p>Displays map, current location, and hazard alerts.</p>
+                </div>
+                <div class="flowchart-connector"></div>
+                <div class="flowchart-step">
+                    <b>Route Planning</b>
+                    <p>User inputs start and end locations, truck profile.</p>
+                    <button class="btn btn-sm btn-primary" onclick="toggleSection('route-planning-details')">Details</button>
+                </div>
+                    <div id="route-planning-details" class="expandable-section-content">
+                      <p>
+                        <ol>
+                          <li>User taps "Plan Route" button.</li>
+                          <li>System prompts for Start & End Location.</li>
+                          <li>User enters truck profile (height, weight, length).</li>
+                          <li>System calculates route using API (Node.js, Firebase).</li>
+                          <li>Route is displayed on the map.</li>
+                        </ol>
+                      </p>
+                  </div>
+                <div class="flowchart-connector"></div>
+
+                <div class="flowchart-step">
+                    <b>Route Calculation</b>
+                    <p>API Call to Backend (Node.js)</p>
+                </div>
+                <div class="flowchart-connector"></div>
+
+                <div class="flowchart-step">
+                  <b>Navigation Starts</b>
+                  <p>Voice alerts, real-time rerouting.</p>
+                </div>
+                <div class="flowchart-connector"></div>
+
+                <div class="flowchart-step">
+                  <b>Hazard Reporting</b>
+                  <p>User reports hazards.</p>
+                  <button class="btn btn-sm btn-primary" onclick="toggleSection('hazard-reporting-details')">Details</button>
+              </div>
+                  <div id="hazard-reporting-details" class="expandable-section-content">
+                      <p>
+                        <ol>
+                          <li>User taps "Report Hazard" button.</li>
+                          <li>System prompts for hazard type and description.</li>
+                          <li>Current location captured.</li>
+                          <li>Information is submitted to the backend (Node.js, Firebase).</li>
+                          <li>Hazards are displayed on the map for community sharing.</li>
+                        </ol>
+                      </p>
+                  </div>
+                <div class="flowchart-connector"></div>
+
+                <div class="flowchart-step">
+                  <b>Trip Summary</b>
+                  <p>Trip details and analytics.</p>
+                </div>
+
+            </div>
+        </div>
+
+
+        <div class="section-container" id="data-model-database">
+            <h2>Data Model & Database Schema</h2>
+            <p>This section describes the data structures and database schema.</p>
+
+            <div class="expandable-section">
+                <div class="expandable-section-header" onclick="toggleExpandableSection('truck-profile-schema')">
+                    TruckProfile Schema
+                    <span class="rotating-arrow" id="truck-profile-arrow" style="transform: rotate(0deg);">&#8595;</span>
+                </div>
+                <div class="expandable-section-content" id="truck-profile-schema">
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Field</th>
+                                    <th>Type</th>
+                                    <th>Constraints</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>id</td>
+                                    <td>String</td>
+                                    <td>Primary Key</td>
+                                </tr>
+                                <tr>
+                                    <td>userId</td>
+                                    <td>String</td>
+                                    <td>Foreign Key (User)</td>
+                                </tr>
+                                <tr>
+                                    <td>height_cm</td>
+                                    <td>Number</td>
+                                    <td>Positive</td>
+                                </tr>
+                                <tr>
+                                    <td>weight_kg</td>
+                                    <td>Number</td>
+                                    <td>Positive</td>
+                                </tr>
+                                <tr>
+                                    <td>length_m</td>
+                                    <td>Number</td>
+                                    <td>Positive</td>
+                                </tr>
+                                <tr>
+                                    <td>width_m</td>
+                                    <td>Number</td>
+                                    <td>Positive</td>
+                                </tr>
+                                <tr>
+                                  <td>createdAt</td>
+                                  <td>Timestamp</td>
+                                  <td>Automatic</td>
+                                </tr>
+                                <tr>
+                                  <td>updatedAt</td>
+                                  <td>Timestamp</td>
+                                  <td>Automatic</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+          <div class="expandable-section">
+            <div class="expandable-section-header" onclick="toggleExpandableSection('route-request-schema')">
+                RouteRequest Schema
+                <span class="rotating-arrow" id="route-request-arrow" style="transform: rotate(0deg);">&#8595;</span>
+            </div>
+            <div class="expandable-section-content" id="route-request-schema">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Field</th>
+                                <th>Type</th>
+                                <th>Constraints</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>startLocation</td>
+                                <td>Object (lat, lng)</td>
+                                <td>Required</td>
+                            </tr>
+                            <tr>
+                                <td>endLocation</td>
+                                <td>Object (lat, lng)</td>
+                                <td>Required</td>
+                            </tr>
+                            <tr>
+                                <td>truckProfile</td>
+                                <td>TruckProfile</td>
+                                <td>Required</td>
+                            </tr>
+                            <tr>
+                                <td>avoidTolls</td>
+                                <td>Boolean</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>avoidHighways</td>
+                                <td>Boolean</td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+          </div>
+
+            <div class="expandable-section">
+                <div class="expandable-section-header" onclick="toggleExpandableSection('hazard-report-schema')">
+                    HazardReport Schema
+                    <span class="rotating-arrow" id="hazard-report-arrow" style="transform: rotate(0deg);">&#8595;</span>
+                </div>
+                <div class="expandable-section-content" id="hazard-report-schema">
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Field</th>
+                                    <th>Type</th>
+                                    <th>Constraints</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>id</td>
+                                    <td>String</td>
+                                    <td>Primary Key</td>
+                                </tr>
+                                <tr>
+                                    <td>userId</td>
+                                    <td>String</td>
+                                    <td>Foreign Key (User)</td>
+                                </tr>
+                                <tr>
+                                    <td>location</td>
+                                    <td>Object (lat, lng)</td>
+                                    <td>Required</td>
+                                </tr>
+                                <tr>
+                                    <td>type</td>
+                                    <td>String</td>
+                                    <td>Enum (e.g., pothole, accident)</td>
+                                </tr>
+                                <tr>
+                                    <td>description</td>
+                                    <td>String</td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td>timestamp</td>
+                                    <td>Timestamp</td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td>upvotes</td>
+                                    <td>Number</td>
+                                    <td>Default: 0</td>
+                                </tr>
+                                <tr>
+                                    <td>downvotes</td>
+                                    <td>Number</td>
+                                    <td>Default: 0</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="expandable-section">
+                <div class="expandable-section-header" onclick="toggleExpandableSection('trip-summary-schema')">
+                    TripSummary Schema
+                    <span class="rotating-arrow" id="trip-summary-arrow" style="transform: rotate(0deg);">&#8595;</span>
+                </div>
+                <div class="expandable-section-content" id="trip-summary-schema">
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Field</th>
+                                    <th>Type</th>
+                                    <th>Constraints</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>tripId</td>
+                                    <td>String</td>
+                                    <td>Primary Key</td>
+                                </tr>
+                                <tr>
+                                    <td>userId</td>
+                                    <td>String</td>
+                                    <td>Foreign Key (User)</td>
+                                </tr>
+                                <tr>
+                                    <td>startTime</td>
+                                    <td>Timestamp</td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td>endTime</td>
+                                    <td>Timestamp</td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td>distanceKm</td>
+                                    <td>Number</td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td>durationMinutes</td>
+                                    <td>Number</td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td>averageSpeedKmh</td>
+                                    <td>Number</td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td>fuelConsumptionLiters</td>
+                                    <td>Number</td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td>routeTaken</td>
+                                    <td>Array of Objects (lat, lng)</td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td>hazardsEncountered</td>
+                                    <td>Array of HazardReport</td>
+                                    <td></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="section-container" id="component-architecture">
+            <h2>Component Architecture</h2>
+            <p>This section outlines the core components of the application and their relationships.</p>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <b>UI Components (Flutter)</b>
+                        </div>
+                        <div class="card-body">
+                            <ul>
+                                <li><b>HomeScreen:</b> Main app screen.</li>
+                                <li><b>RouteMap:</b> Displays the map with routes and hazards.</li>
+                                <li><b>TruckProfileForm:</b> For truck profile input.</li>
+                                <li><b>HazardReportDialog:</b> For reporting hazards.</li>
+                                <li><b>TripSummaryCard:</b> Displays trip summaries.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <b>Service Layer</b>
+                        </div>
+                        <div class="card-body">
+                            <ul>
+                                <li><b>RouteService:</b> Route planning.</li>
+                                <li><b>HazardService:</b> Hazard reporting and retrieval.</li>
+                                <li><b>ProfileService:</b> Truck profile management.</li>
+                                <li><b>MapService:</b> Map tile and location.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-3">
+                <div class="col-md-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <b>API Endpoints</b>
+                        </div>
+                        <div class="card-body">
+                            <ul>
+                                <li><b>/api/v1/route:</b> Route planning.</li>
+                                <li><b>/api/v1/hazard:</b> Hazard reporting.</li>
+                                <li><b>/api/v1/profile:</b> User profile management.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-container" id="configuration-environment">
+            <h2>Configuration & Environment</h2>
+            <p>Details about environment variables and configurations.</p>
+
+            <h3>Global Constants</h3>
+            <p>These constants are defined in `constants.dart` and used throughout the application.</p>
+            <div class="code-block">
+                <pre>
+                <code>
+                const API_BASE_URL = 'http://localhost:3000';
+                const API_ENDPOINTS = {
+                  'ROUTE_PLANNING': '/api/v1/route',
+                  'HAZARD_REPORT': '/api/v1/hazard',
+                  'USER_PROFILE': '/api/v1/profile'
+                };
+                const ANIMATION_DURATION_SHORT = Duration(milliseconds: 200);
+                const ANIMATION_DURATION_MEDIUM = Duration(milliseconds: 400);
+                const ANIMATION_DURATION_LONG = Duration(milliseconds: 600);
+                </code>
+                </pre>
+            </div>
+
+            <h3>Environment Variables</h3>
+            <p>Environment variables are configured at build time using Docker, and runtime using Firebase.</p>
+                <ul>
+                    <li><b>API_BASE_URL:</b> The base URL for the backend API. Defaults to http://localhost:3000 in development.</li>
+                </ul>
+
+            <h3>Deployment Architecture</h3>
+            <p>The application is deployed to Heroku using a containerized Docker image. Backend uses Node.js/Firebase as a managed backend. Frontend is a Flutter application using Google Maps API for map integration.</p>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function toggleExpandableSection(sectionId) {
+            const content = document.getElementById(sectionId);
+            const arrow = document.getElementById(sectionId.replace('-schema', '-arrow'));
+            const isActive = content.classList.contains('active');
+
+            content.classList.toggle('active', !isActive);
+            arrow.style.transform = isActive ? 'rotate(0deg)' : 'rotate(180deg)';
+
+        }
+
+        function toggleSection(sectionId) {
+          const section = document.getElementById(sectionId);
+          const isVisible = section.style.display !== 'none';
+
+          section.style.display = isVisible ? 'none' : 'block';
+        }
+
+    </script>
+</body>
+</html>
