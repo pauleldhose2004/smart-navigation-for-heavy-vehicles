@@ -1,0 +1,35 @@
+name: ai_heavy_vehicle_nav
+description: AI Powered Smart Navigation for Heavy Vehicles
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.2
+  flutter_map: ^6.1.0
+  latlong2: ^0.9.0
+  provider: ^6.0.5
+  intl: ^0.18.1
+  shared_preferences: ^2.2.1
+  http: ^1.1.0
+  geolocator: ^10.1.0
+  permission_handler: ^11.0.1
+  flutter_polyline_points: ^2.0.0
+  google_fonts: ^6.1.0
+  flutter_animate: ^4.2.0
+  flutter_tts: ^3.8.3
+
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^2.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/

@@ -15,13 +15,13 @@ Function debounce(Function func, int wait, {bool immediate = false}) {
     _timer?.cancel();
     _timer = Timer(Duration(milliseconds: wait), () {
       if (!immediate || _triggeredImmediate) {
-        func.apply(args, namedArgs);
+        Function.apply(func, args, namedArgs);
       }
       _timer = null;
       _triggeredImmediate = false;
     });
     if (callNow) {
-      func.apply(args, namedArgs);
+      Function.apply(func, args, namedArgs);
       _triggeredImmediate = true;
     }
   };
